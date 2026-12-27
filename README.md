@@ -19,6 +19,11 @@ to it.
 The layout switches to a phone version on screens up to 700px wide: the song list moves behind the
 **☰ Songs** button.
 
+## Hiding repeated hole numbers
+
+In ⚙ Settings, tick **Show each hole number only the first time** to label a hole only where it first
+appears on the staff. The **Holes** button still hides all of them.
+
 ## Exporting
 
 **Export** (next to Clear) saves what's on the staff as a `.txt` tab file: shared on a phone,

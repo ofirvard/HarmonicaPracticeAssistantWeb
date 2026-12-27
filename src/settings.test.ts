@@ -18,7 +18,7 @@ describe('settings', () => {
 
   it('round-trips saved settings', () => {
     const storage = fakeStorage();
-    const settings = { ...DEFAULT_SETTINGS, keyName: 'Bb', spacing: 120, showHoles: false };
+    const settings = { ...DEFAULT_SETTINGS, keyName: 'Bb', spacing: 120, showHoles: false, holesOnce: true };
     saveSettings(storage, settings);
     expect(loadSettings(storage)).toEqual(settings);
   });

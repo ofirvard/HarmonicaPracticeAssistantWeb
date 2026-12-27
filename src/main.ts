@@ -227,6 +227,7 @@ const sliders = [
 
 function syncSettingsForm(): void {
   el<HTMLSelectElement>('key-select').value = settings.keyName;
+  el<HTMLInputElement>('holesOnce-input').checked = settings.holesOnce;
   for (const { field, format } of sliders) {
     el<HTMLInputElement>(`${field}-input`).value = String(settings[field]);
     el(`${field}-value`).textContent = format(settings[field]);
@@ -249,9 +250,15 @@ function bindSettings(): void {
     });
   }
 
+  const holesOnce = el<HTMLInputElement>('holesOnce-input');
+  holesOnce.addEventListener('change', () => {
+    persist({ holesOnce: holesOnce.checked });
+    staff.setOptions(settings);
+  });
+
   el('settings-default').addEventListener('click', () => {
-    const { spacing, noteScale, annotationSize, keyName } = DEFAULT_SETTINGS;
-    persist({ spacing, noteScale, annotationSize });
+    const { spacing, noteScale, annotationSize, holesOnce, keyName } = DEFAULT_SETTINGS;
+    persist({ spacing, noteScale, annotationSize, holesOnce });
     setKey(keyName);
     staff.setOptions(settings);
     syncSettingsForm();

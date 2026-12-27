@@ -81,6 +81,19 @@ export function toEntries(items: readonly StaffItem[], harmonica: Harmonica): St
   });
 }
 
+/**
+ * For each entry, whether its hole label hasn't appeared earlier on the staff. A chord counts as
+ * its own label, so 4+5 is still new after a 4 and a 5.
+ */
+export function firstHoleAppearances(entries: readonly StaffEntry[]): boolean[] {
+  const seen = new Set<string>();
+  return entries.map(({ holes }) => {
+    const isFirst = !seen.has(holes);
+    seen.add(holes);
+    return isFirst;
+  });
+}
+
 /** Splits entries into staff lines at forced line breaks and every perLine entries. */
 export function layoutLines(entries: readonly StaffEntry[], perLine: number): StaffLine[] {
   const lines: StaffLine[] = [];

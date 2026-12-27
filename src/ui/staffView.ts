@@ -1,5 +1,5 @@
 import { Accidental, Annotation, Formatter, Renderer, Stave, StaveNote, Voice } from 'vexflow';
-import { layoutLines, type StaffEntry } from '../core/staff';
+import { firstHoleAppearances, layoutLines, type StaffEntry } from '../core/staff';
 
 export interface StaffOptions {
   spacing: number;
@@ -7,6 +7,7 @@ export interface StaffOptions {
   annotationSize: number;
   showHoles: boolean;
   showLetters: boolean;
+  holesOnce: boolean;
 }
 
 const BASE_GLYPH_SCALE = 39;
@@ -68,8 +69,8 @@ export class StaffView {
     note.addModifier(annotation, 0);
   }
 
-  private buildNote(entry: StaffEntry, index: number): StaveNote {
-    const { noteScale, showHoles, showLetters } = this.options;
+  private buildNote(entry: StaffEntry, index: number, showHoles: boolean): StaveNote {
+    const { noteScale, showLetters } = this.options;
     const note = new StaveNote({
       keys: entry.keys,
       duration: 'q',
@@ -103,7 +104,7 @@ export class StaffView {
 
   private render(): void {
     const { scroller, container, entries } = this;
-    const { spacing } = this.options;
+    const { spacing, showHoles, holesOnce } = this.options;
     // Rebuilding empties the scroller for a moment, which would otherwise reset its position.
     const scrollTop = scroller.scrollTop;
     container.innerHTML = '';
@@ -121,6 +122,7 @@ export class StaffView {
     // Each line is drawn at the top, measured, then moved into place. How far a line reaches
     // depends on its pitches, stems, labels and sizes, so only the drawn result can say how much
     // room it needs. A high note can rise far above the stave.
+    const isFirst = firstHoleAppearances(entries);
     let index = 0;
     let y = 0;
     let width = 0;
@@ -133,7 +135,10 @@ export class StaffView {
       }
       stave.setContext(context).draw();
 
-      const notes = line.entries.map((entry) => this.buildNote(entry, index++));
+      const notes = line.entries.map((entry) => {
+        const showHole = showHoles && (!holesOnce || isFirst[index]!);
+        return this.buildNote(entry, index++, showHole);
+      });
       const voice = new Voice({ num_beats: line.entries.length, beat_value: 4 }).setStrict(false);
       voice.addTickables(notes);
       new Formatter().joinVoices([voice]).format([voice], staveWidth - 40);

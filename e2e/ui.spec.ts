@@ -86,6 +86,23 @@ test('toggles hide holes and letters but never lyrics', async ({ page }) => {
   expect(text).toContain('Twin-');
 });
 
+test('hole numbers can be shown only the first time', async ({ page }) => {
+  await page.goto('/');
+  await page.click('#demo-button'); // 4 -4 5 6 5 -4 4
+  const holes = async () => (await staffText(page)).filter((s) => /^-?\d+$/.test(s));
+  expect(await holes()).toEqual(['4', '-4', '5', '6', '5', '-4', '4']);
+  await page.click('[popovertarget=settings]');
+  await page.check('#holesOnce-input');
+  expect(await holes()).toEqual(['4', '-4', '5', '6']);
+  expect(await staffLetters(page)).toHaveLength(7);
+  await page.reload();
+  await page.click('#demo-button');
+  expect(await holes()).toEqual(['4', '-4', '5', '6']);
+  await page.click('[popovertarget=settings]');
+  await page.click('#settings-default');
+  expect(await holes()).toHaveLength(7);
+});
+
 test('settings persist across a reload and Default resets them', async ({ page }) => {
   await page.goto('/');
   await page.click('[popovertarget=settings]');

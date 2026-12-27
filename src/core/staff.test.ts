@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Bend, Harmonica, keyByName } from './harmonica';
 import { noteToFrequency } from './notes';
 import { parseSong } from './songParser';
-import { layoutLines, songToItems, toEntries, type StaffEntry, type StaffItem } from './staff';
+import { firstHoleAppearances, layoutLines, songToItems, toEntries, type StaffEntry, type StaffItem } from './staff';
 
 const cHarp = new Harmonica(keyByName('C')!);
 const gHarp = new Harmonica(keyByName('G')!);
@@ -66,6 +66,22 @@ describe('toEntries', () => {
       endLine: true,
     };
     expect(toEntries([song], cHarp)[0]!.holes).toBe('-2');
+  });
+});
+
+describe('firstHoleAppearances', () => {
+  const first = (tab: string) => firstHoleAppearances(toEntries(songToItems(parseSong(tab)), cHarp));
+
+  it('marks only the first of each hole, across lines', () => {
+    expect(first('4 4 5 4\n5 6')).toEqual([true, false, true, false, false, true]);
+  });
+
+  it('treats blow, draw and bends as different holes', () => {
+    expect(first("3 -3 -3' -3'")).toEqual([true, true, true, false]);
+  });
+
+  it('treats a chord as its own label', () => {
+    expect(first('C5 E5 C5+E5 C5+E5')).toEqual([true, true, true, false]);
   });
 });
 

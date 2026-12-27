@@ -7,6 +7,7 @@ export interface Settings {
   annotationSize: number; // font px for hole, letter and lyric labels
   showHoles: boolean;
   showLetters: boolean;
+  holesOnce: boolean; // label only the first time each hole appears on the staff
   sidebarWidth: number; // px
 }
 
@@ -17,6 +18,7 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = {
   annotationSize: 12,
   showHoles: true,
   showLetters: true,
+  holesOnce: false,
   sidebarWidth: 220,
 };
 
@@ -59,6 +61,7 @@ export function loadSettings(storage: Pick<Storage, 'getItem'>): Settings {
     annotationSize: number(saved.annotationSize, d.annotationSize, LIMITS.annotationSize),
     showHoles: boolean(saved.showHoles, d.showHoles),
     showLetters: boolean(saved.showLetters, d.showLetters),
+    holesOnce: boolean(saved.holesOnce, d.holesOnce),
     sidebarWidth: number(saved.sidebarWidth, d.sidebarWidth, LIMITS.sidebarWidth),
   };
 }

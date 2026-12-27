@@ -22,6 +22,9 @@ Known bugs and unverified behaviour are in `openbugs.md`. Check it before touchi
   tab, with lyrics. Recorded notes are written by pitch (`E5`, chords `C5+E5+G5`), not hole, at the
   user's request: pitch survives a key change, and a label like `3/-2` or `n/a` would lose it.
   `parseSong` reads such a line as recorded notes (`PlayedLine`).
+- Settings → "Show each hole number only the first time" (`holesOnce`, off by default) labels a hole
+  only where it first appears on the whole staff, not per line. A chord is its own label. The Holes
+  button still hides every number.
 - Vanilla TypeScript, no UI framework. `vexflow` is pinned to exactly 4.2.5.
 
 ## Versioning
@@ -38,7 +41,7 @@ History, worked out from the commits: 0.1.0 first working app with recording (`9
 deploy and offline (`f8f14f5`), 0.3.0 phone layout (`81930e9`), 0.3.1 Import moved (`79965f8`), 0.3.2
 toggle colour fix (`ebd5176`), 0.4.0 save audio (`367d073`), 0.4.1 out-of-range fix (`4d9251e`), 0.5.0
 song library in IndexedDB, recordings, `n/a` (`0d67620`). 0.5.1 train noise no longer written as
-`n/a` (`74e76eb`), 0.6.0 Export (`2d93b90`).
+`n/a` (`74e76eb`), 0.6.0 Export (`2d93b90`), 0.7.0 hole numbers shown once (setting).
 
 ## Commands
 
@@ -134,9 +137,9 @@ npm run build
 
 Real failing audio: Settings → Recent recordings → Save (built). Ask for a WAV before tuning.
 
-## Where things stand (2026-11-10)
+## Where things stand (2026-12-27)
 
-- Live: v0.6.0 (commit `2d93b90`), deployed 2026-11-10 and matching `main`. Deploy only when asked.
+- Live: v0.7.0, deployed 2026-12-27 and matching `main`. Deploy only when asked.
 - The user tests on an Android phone through the installed app, recording with its mic. From
   2026-11-09 they also work from a session on the phone.
 - First feedback on 0.5.0: "seems better, but not sensitive enough". Playing blow 5 (one note)
